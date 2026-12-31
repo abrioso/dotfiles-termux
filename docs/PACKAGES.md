@@ -12,22 +12,22 @@ This repository uses `packages.txt` in the root directory to track installed Ter
 ## Package categories
 
 ### Core utilities
-coreutils, findutils, grep, sed, gawk, diffutils, patch, less, lsof, procps, psmisc
+coreutils, findutils, grep, sed, gawk, diffutils, less, lsof, procps
 
 ### Development
-git, gh, python, python-pip, nodejs, npm, vim, make, clang, cmake, rust
+git, gh, python, python-pip, vim, make
 
 ### Networking
 curl, wget, openssh, dnsutils, net-tools, inetutils, traceroute, whois
 
 ### Media
-ffmpeg, imagemagick, graphviz
+ffmpeg, imagemagick
 
 ### File management
-p7zip, unrar, unzip, tar, gzip, bzip2, xz-utils, zstd, rclone
+p7zip, unrar, unzip, tar, gzip, bzip2, rclone
 
 ### Terminal
-zsh, tmux, htop, ripgrep
+zsh, tmux, htop
 
 ## Updating the package list
 

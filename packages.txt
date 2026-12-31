@@ -1,6 +1,4 @@
 bzip2
-clang
-cmake
 coreutils
 curl
 diffutils
@@ -10,7 +8,6 @@ findutils
 gawk
 gh
 git
-graphviz
 grep
 gzip
 htop
@@ -20,18 +17,12 @@ less
 lsof
 make
 net-tools
-nodejs
-npm
 openssh
 p7zip
-patch
 procps
-psmisc
 python
 python-pip
 rclone
-ripgrep
-rust
 sed
 tar
 tmux
@@ -41,6 +32,4 @@ unzip
 vim
 wget
 whois
-xz-utils
 zsh
-zstd

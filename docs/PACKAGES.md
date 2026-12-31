@@ -35,5 +35,6 @@ zsh, tmux, htop, ripgrep
 scripts/export-packages.sh
 ```
 
-The script keeps only explicitly installed packages (dependencies marked `automatic` are
-excluded), sorts them and overwrites `packages.txt`. Review the diff before committing.
+The script keeps only manually installed packages (via `apt-mark showmanual`, which excludes
+dependencies marked `automatic`), drops the Termux bootstrap core that every fresh install
+already provides, sorts them and overwrites `packages.txt`. Review the diff before committing.

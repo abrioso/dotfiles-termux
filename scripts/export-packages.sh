@@ -30,8 +30,13 @@ case "${1:-}" in
         ;;
 esac
 
+if ! command -v pkg >/dev/null 2>&1; then
+    echo "This script must run inside Termux (pkg not found)." >&2
+    exit 1
+fi
+
 command -v apt-mark >/dev/null 2>&1 || {
-    echo "This script must run inside Termux (apt-mark not found)." >&2
+    echo "apt-mark not found; cannot list manually installed packages." >&2
     exit 1
 }
 

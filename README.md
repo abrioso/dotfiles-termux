@@ -29,10 +29,16 @@ dotfiles-termux/
 
 ## 🚀 Quick Start
 
-On a fresh Termux install:
+On a fresh Termux install, update all packages before installing Git. Termux does not
+support partial upgrades: a newer Git may fail to start with older shared libraries.
 
 ```bash
-pkg install git -y
+apt update && apt full-upgrade && apt install git && git --version
+```
+
+After `git --version` succeeds:
+
+```bash
 mkdir -p "$HOME/workspace"
 git clone https://github.com/abrioso/dotfiles-termux.git "$HOME/workspace/dotfiles-termux"
 cd "$HOME/workspace/dotfiles-termux"

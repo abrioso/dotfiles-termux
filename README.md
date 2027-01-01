@@ -33,8 +33,9 @@ On a fresh Termux install:
 
 ```bash
 pkg install git -y
-git clone https://github.com/abrioso/dotfiles-termux.git ~/dotfiles-termux
-cd ~/dotfiles-termux
+mkdir -p "$HOME/workspace"
+git clone https://github.com/abrioso/dotfiles-termux.git "$HOME/workspace/dotfiles-termux"
+cd "$HOME/workspace/dotfiles-termux"
 bash bootstrap.sh
 # restart Termux
 ```
@@ -83,7 +84,7 @@ The dotfiles are symlinked, so editing `~/.zshrc`, `~/.vimrc` or `~/.termux/*.pr
 the repository directly. Only the font and the package list need an explicit step:
 
 ```bash
-cd ~/dotfiles-termux
+cd "$HOME/workspace/dotfiles-termux"
 cp ~/.termux/font.ttf .font.ttf          # if you changed the font
 scripts/export-packages.sh               # regenerate packages.txt
 git status                               # review, then commit on a feature branch

@@ -20,7 +20,6 @@ dotfiles-termux/
 ├── .termux.properties      # Termux terminal settings
 ├── .colors.properties      # Color theme
 ├── .font.ttf               # Nerd Font for the terminal
-├── bin/                    # Custom scripts (mp4checkfix), linked into ~/bin
 ├── packages.txt            # Explicitly installed Termux packages
 ├── scripts/                # Helper scripts (export-packages.sh)
 ├── git-hooks/              # Gitflow pre-commit/pre-push hooks (shared with dotfiles-windows)
@@ -30,12 +29,19 @@ dotfiles-termux/
 
 ## 🚀 Quick Start
 
-On a fresh Termux install:
+On a fresh Termux install, update all packages before installing Git. Termux does not
+support partial upgrades: a newer Git may fail to start with older shared libraries.
 
 ```bash
-pkg install git -y
-git clone https://github.com/abrioso/dotfiles-termux.git ~/dotfiles-termux
-cd ~/dotfiles-termux
+apt update && apt full-upgrade && apt install git && git --version
+```
+
+After `git --version` succeeds:
+
+```bash
+mkdir -p "$HOME/workspace"
+git clone https://github.com/abrioso/dotfiles-termux.git "$HOME/workspace/dotfiles-termux"
+cd "$HOME/workspace/dotfiles-termux"
 bash bootstrap.sh
 # restart Termux
 ```
@@ -73,7 +79,10 @@ Existing regular files that would be replaced are moved to `~/.dotfiles-backup/<
   identity git already resolves) and included by the tracked `.gitconfig`; the tracked file never
   changes on a device. A pre-existing `~/.gitconfig` also has its `core.hooksPath` and
   `credential.helper` carried over; the rest stays in `~/.dotfiles-backup/<timestamp>/.gitconfig`
-- Add custom scripts to `bin/`; `install.sh` links them into `~/bin`, which `.zshrc` puts on `PATH`
+- Standalone utilities live in [akb-scripts](https://github.com/abrioso/akb-scripts). For
+  `mp4checkfix.py`, see the [new installation instructions](https://github.com/abrioso/akb-scripts/blob/develop/python/mp4checkfix/README.md).
+  `install.sh` removes the old `~/bin/mp4checkfix.py` symlink only if it points to this checkout's
+  former copy. It preserves regular files and symlinks to other locations.
 
 ## 🔄 Updating this repo
 
@@ -81,7 +90,7 @@ The dotfiles are symlinked, so editing `~/.zshrc`, `~/.vimrc` or `~/.termux/*.pr
 the repository directly. Only the font and the package list need an explicit step:
 
 ```bash
-cd ~/dotfiles-termux
+cd "$HOME/workspace/dotfiles-termux"
 cp ~/.termux/font.ttf .font.ttf          # if you changed the font
 scripts/export-packages.sh               # regenerate packages.txt
 git status                               # review, then commit on a feature branch
@@ -89,8 +98,8 @@ git status                               # review, then commit on a feature bran
 
 ## ✅ Validation
 
-Pull requests and pushes to `develop` or `main` run `bash -n`, shellcheck, a Python parse of
-`bin/`, executable-bit and whitespace checks through GitHub Actions. Run the same checks locally
+Pull requests and pushes to `develop` or `main` run syntax, shellcheck, executable-bit and
+whitespace checks through GitHub Actions. Run the same checks locally
 (`pkg install shellcheck` in Termux):
 
 ```bash

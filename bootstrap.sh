@@ -52,7 +52,7 @@ if [ -f "$PKG_FILE" ]; then
 fi
 if [ ${#packages[@]} -eq 0 ]; then
     warn "packages.txt missing or empty; installing the essentials instead."
-    packages=(zsh git python vim nodejs npm gh htop tmux ripgrep wget curl openssh ffmpeg imagemagick rclone)
+    packages=(zsh git python vim gh htop tmux wget curl openssh ffmpeg imagemagick rclone)
 fi
 info "Installing ${#packages[@]} packages..."
 pkg install -y "${packages[@]}" || {

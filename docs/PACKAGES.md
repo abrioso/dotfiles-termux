@@ -12,22 +12,22 @@ This repository uses `packages.txt` in the root directory to track installed Ter
 ## Package categories
 
 ### Core utilities
-coreutils, findutils, grep, sed, gawk, diffutils, patch, less, lsof, procps, psmisc
+coreutils, findutils, grep, sed, gawk, diffutils, less, lsof, procps
 
 ### Development
-git, gh, python, python-pip, nodejs, npm, vim, make, clang, cmake, rust
+git, gh, python, python-pip, vim, make
 
 ### Networking
 curl, wget, openssh, dnsutils, net-tools, inetutils, traceroute, whois
 
 ### Media
-ffmpeg, imagemagick, graphviz
+ffmpeg, imagemagick
 
 ### File management
-p7zip, unrar, unzip, tar, gzip, bzip2, xz-utils, zstd, rclone
+p7zip, unrar, unzip, tar, gzip, bzip2, rclone
 
 ### Terminal
-zsh, tmux, htop, ripgrep
+zsh, tmux, htop
 
 ## Updating the package list
 
@@ -35,5 +35,6 @@ zsh, tmux, htop, ripgrep
 scripts/export-packages.sh
 ```
 
-The script keeps only explicitly installed packages (dependencies marked `automatic` are
-excluded), sorts them and overwrites `packages.txt`. Review the diff before committing.
+The script keeps only manually installed packages (via `apt-mark showmanual`, which excludes
+dependencies marked `automatic`), drops the Termux bootstrap core that every fresh install
+already provides, sorts them and overwrites `packages.txt`. Review the diff before committing.

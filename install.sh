@@ -184,12 +184,16 @@ if [ -f "$SCRIPT_DIR/.font.ttf" ]; then
     fi
 fi
 
-# Custom scripts (added to PATH by .zshrc)
-if [ -d "$SCRIPT_DIR/bin" ]; then
-    for script in "$SCRIPT_DIR"/bin/*; do
-        [ -f "$script" ] || continue
-        link "$script" "$HOME/bin/$(basename "$script")"
-    done
+# Remove only the legacy symlink installed by this checkout. Leave regular
+# files and links to another checkout or to akb-scripts untouched.
+legacy_mp4="$HOME/bin/mp4checkfix.py"
+if [ -L "$legacy_mp4" ] && [ "$(readlink "$legacy_mp4")" = "$SCRIPT_DIR/bin/mp4checkfix.py" ]; then
+    if [ "$DRY_RUN" = true ]; then
+        info "[DRY-RUN] Would remove legacy symlink: $legacy_mp4"
+    else
+        rm -- "$legacy_mp4"
+        success "Removed legacy symlink: $legacy_mp4"
+    fi
 fi
 
 # Default shell

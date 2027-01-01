@@ -20,7 +20,6 @@ dotfiles-termux/
 ├── .termux.properties      # Termux terminal settings
 ├── .colors.properties      # Color theme
 ├── .font.ttf               # Nerd Font for the terminal
-├── bin/                    # Custom scripts (mp4checkfix), linked into ~/bin
 ├── packages.txt            # Explicitly installed Termux packages
 ├── scripts/                # Helper scripts (export-packages.sh)
 ├── git-hooks/              # Gitflow pre-commit/pre-push hooks (shared with dotfiles-windows)
@@ -73,7 +72,10 @@ Existing regular files that would be replaced are moved to `~/.dotfiles-backup/<
   identity git already resolves) and included by the tracked `.gitconfig`; the tracked file never
   changes on a device. A pre-existing `~/.gitconfig` also has its `core.hooksPath` and
   `credential.helper` carried over; the rest stays in `~/.dotfiles-backup/<timestamp>/.gitconfig`
-- Add custom scripts to `bin/`; `install.sh` links them into `~/bin`, which `.zshrc` puts on `PATH`
+- Standalone utilities live in [akb-scripts](https://github.com/abrioso/akb-scripts). For
+  `mp4checkfix.py`, see the [new installation instructions](https://github.com/abrioso/akb-scripts/blob/develop/python/mp4checkfix/README.md).
+  `install.sh` removes the old `~/bin/mp4checkfix.py` symlink only if it points to this checkout's
+  former copy. It preserves regular files and symlinks to other locations.
 
 ## 🔄 Updating this repo
 
@@ -89,8 +91,8 @@ git status                               # review, then commit on a feature bran
 
 ## ✅ Validation
 
-Pull requests and pushes to `develop` or `main` run `bash -n`, shellcheck, a Python parse of
-`bin/`, executable-bit and whitespace checks through GitHub Actions. Run the same checks locally
+Pull requests and pushes to `develop` or `main` run syntax, shellcheck, executable-bit and
+whitespace checks through GitHub Actions. Run the same checks locally
 (`pkg install shellcheck` in Termux):
 
 ```bash

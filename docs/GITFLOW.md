@@ -36,7 +36,7 @@ flowchart LR
   folder in your untracked `~/.gitconfig.local` (see the README's Customization section):
 
   ```bash
-  git config --file ~/.gitconfig.local core.hooksPath "$HOME/dotfiles-termux/git-hooks"
+  git config --file ~/.gitconfig.local core.hooksPath "$HOME/workspace/dotfiles-termux/git-hooks"
   ```
 
   Bypass only in an emergency: `GITFLOW_HOOK_BYPASS=1 git commit ...`.
